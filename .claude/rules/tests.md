@@ -1,8 +1,8 @@
 ---
 paths:
-  - "**/*.spec.ts"
-  - "**/*.spec.tsx"
-  - "vitest.config.mts"
+  - '**/*.spec.ts'
+  - '**/*.spec.tsx'
+  - 'vitest.config.mts'
 ---
 
 # Tests

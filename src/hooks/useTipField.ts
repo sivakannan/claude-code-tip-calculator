@@ -8,7 +8,8 @@ export function useTipField(control: Control<TipFormValues>, name: keyof TipForm
   return {
     value: field.value,
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-      if (tipFormSchema.shape[name].safeParse(e.target.value).success) field.onChange(e.target.value)
+      if (tipFormSchema.shape[name].safeParse(e.target.value).success)
+        field.onChange(e.target.value)
     },
     onBlur: () => {
       field.onChange(normalizedTipFormSchema.shape[name].parse(field.value))

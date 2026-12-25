@@ -8,11 +8,17 @@ const LIMITS = {
 
 // Values may be incomplete while typing ('' or '1.'), so only the format and the maximum are checked.
 const draft = (format: RegExp, max: number) =>
-  z.string().regex(format).refine(v => (parseFloat(v) || 0) <= max)
+  z
+    .string()
+    .regex(format)
+    .refine((v) => (parseFloat(v) || 0) <= max)
 
 // Turns a draft into its final value: anything non-numeric becomes the minimum, the rest is clamped.
 const clamped = ({ min, max }: { min: number; max: number }) =>
-  z.coerce.number().catch(min).transform(n => Math.min(Math.max(n, min), max))
+  z.coerce
+    .number()
+    .catch(min)
+    .transform((n) => Math.min(Math.max(n, min), max))
 
 /** What each field accepts while the user is typing. */
 export const tipFormSchema = z.object({
@@ -23,7 +29,7 @@ export const tipFormSchema = z.object({
 
 /** What each field is normalized to on blur. */
 export const normalizedTipFormSchema = z.object({
-  bill: clamped(LIMITS.bill).transform(n => n.toFixed(2)),
+  bill: clamped(LIMITS.bill).transform((n) => n.toFixed(2)),
   tip: clamped(LIMITS.tip).transform(String),
   people: clamped(LIMITS.people).transform(String),
 })

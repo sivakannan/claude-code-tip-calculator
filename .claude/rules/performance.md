@@ -1,8 +1,8 @@
 ---
 paths:
-  - "src/**/*.{ts,tsx,css}"
-  - "vitest.config.mts"
-  - "package.json"
+  - 'src/**/*.{ts,tsx,css}'
+  - 'vitest.config.mts'
+  - 'package.json'
 ---
 
 # Performance

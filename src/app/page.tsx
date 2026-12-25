@@ -19,7 +19,11 @@ export default function Page() {
   const people = useTipField(control, 'people')
   const [splitOpen, setSplitOpen] = useState(false)
 
-  const { tipAmount, total, tipPerPerson, totalPerPerson } = useTipCalculator(bill.value, tip.value, people.value)
+  const { tipAmount, total, tipPerPerson, totalPerPerson } = useTipCalculator(
+    bill.value,
+    tip.value,
+    people.value,
+  )
 
   const handleReset = () => {
     reset()
@@ -31,19 +35,8 @@ export default function Page() {
       <h1 className={styles['page-title']}>Tip Calculator</h1>
       <div className={styles.card}>
         <div className={styles['split-row']}>
-          <FieldInput
-            label="Bill"
-            {...bill}
-            type="text"
-            inputMode="decimal"
-          />
-          <FieldInput
-            label="Tip"
-            {...tip}
-            type="number"
-            min="0"
-            max="100"
-          />
+          <FieldInput label="Bill" {...bill} type="text" inputMode="decimal" />
+          <FieldInput label="Tip" {...tip} type="number" min="0" max="100" />
         </div>
 
         <div className={styles['split-row']}>
@@ -53,21 +46,21 @@ export default function Page() {
 
         <div className={styles.divider} />
 
-        <SplitSection label="Are you splitting the bill?" open={splitOpen} onToggle={() => setSplitOpen(o => !o)}>
-          <FieldInput
-            label="Number of people"
-            {...people}
-            type="number"
-            min="2"
-            max="50"
-          />
+        <SplitSection
+          label="Are you splitting the bill?"
+          open={splitOpen}
+          onToggle={() => setSplitOpen((o) => !o)}
+        >
+          <FieldInput label="Number of people" {...people} type="number" min="2" max="50" />
           <div className={styles['split-row']}>
             <ComputedField label="Tip per person" value={formatCurrency(tipPerPerson)} />
             <ComputedField label="Total per person" value={formatCurrency(totalPerPerson)} />
           </div>
         </SplitSection>
 
-        <button className={styles['reset-btn']} onClick={handleReset}>Reset</button>
+        <button className={styles['reset-btn']} onClick={handleReset}>
+          Reset
+        </button>
       </div>
     </div>
   )

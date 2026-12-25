@@ -25,12 +25,24 @@ describe('FieldInput', () => {
   })
 
   it('applies inputMode attribute', () => {
-    render(<FieldInput label="Bill" value="" inputMode="decimal" onChange={vi.fn()} onBlur={vi.fn()} />)
+    render(
+      <FieldInput label="Bill" value="" inputMode="decimal" onChange={vi.fn()} onBlur={vi.fn()} />,
+    )
     expect(screen.getByRole('textbox')).toHaveAttribute('inputmode', 'decimal')
   })
 
   it('applies min and max attributes', () => {
-    render(<FieldInput label="Tip" value="" type="number" min="0" max="100" onChange={vi.fn()} onBlur={vi.fn()} />)
+    render(
+      <FieldInput
+        label="Tip"
+        value=""
+        type="number"
+        min="0"
+        max="100"
+        onChange={vi.fn()}
+        onBlur={vi.fn()}
+      />,
+    )
     const input = screen.getByRole('spinbutton')
     expect(input).toHaveAttribute('min', '0')
     expect(input).toHaveAttribute('max', '100')
