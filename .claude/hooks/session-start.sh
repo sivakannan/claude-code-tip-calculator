@@ -10,11 +10,11 @@ else
   echo "- Dependencies: installed."
 fi
 
-# Check 2: dev server on port 5173
-if lsof -ti :5173 -sTCP:LISTEN >/dev/null 2>&1; then
-  echo "- WARNING: a dev server is already running on port 5173. Do not start another one."
+# Check 2: dev server on port 3000
+if lsof -ti :3000 -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "- WARNING: a dev server is already running on port 3000. Do not start another one."
 else
-  echo "- Dev server: port 5173 is free."
+  echo "- Dev server: port 3000 is free."
 fi
 
 # Check 3: uncommitted files

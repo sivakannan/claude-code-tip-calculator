@@ -70,5 +70,5 @@ Run the `npm install` command to install all the libraries needed to run the app
 ### 2. Run application
 
 Run the `npm run dev` command in terminal to start the application.
-Open [http://localhost:5173](http://localhost:5173) to view it in your browser (or use PORT you provided in `.env` file.
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser (or set another port with `PORT=4000 npm run dev`).
 The page will reload when you make changes.

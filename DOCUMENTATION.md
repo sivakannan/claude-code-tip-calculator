@@ -20,7 +20,7 @@ A React-based tip calculator that computes tip amounts, totals, and per-person s
 | UI | React 19 |
 | Language | TypeScript 6 |
 | Forms / Validation | React Hook Form 7, Zod 4 |
-| Build / Dev Server | Vite 8 |
+| Framework / Build | Next.js 16 (App Router, Turbopack) |
 | Testing | Vitest 4, React Testing Library, jsdom |
 | Linting | ESLint 9 |
 
@@ -28,7 +28,7 @@ A React-based tip calculator that computes tip amounts, totals, and per-person s
 
 ```
 src/
-├── App.tsx           # Main component — state, calculations, layout
+├── app/              # Root layout, global styles, and page.tsx (state, calculations, layout)
 ├── types/            # TipState interface and default values
 ├── hooks/            # Tip calculation and form field binding
 ├── utils/            # Zod validation schemas and currency formatting
@@ -47,16 +47,16 @@ npm install
 
 # 3. Start the development server
 npm run dev
-# → http://localhost:5173
+# → http://localhost:3000
 ```
 
 ## Scripts
 
 | Script | Command | Description |
 |---|---|---|
-| `npm run dev` | `vite` | Start development server with HMR |
-| `npm run build` | `tsc -b && vite build` | Type-check and build for production |
-| `npm run preview` | `vite preview` | Serve the production build locally |
+| `npm run dev` | `next dev` | Start development server with HMR |
+| `npm run build` | `next build` | Type-check and build for production |
+| `npm start` | `next start` | Serve the production build locally |
 | `npm run lint` | `eslint .` | Run ESLint across all files |
 | `npm test` | `vitest` | Run tests in watch mode |
 | `npm run test:run` | `vitest run` | Run tests once and exit |

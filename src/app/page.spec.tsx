@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import App from './App'
+import Page from './page'
 
 function setup() {
   const user = userEvent.setup()
-  render(<App />)
+  render(<Page />)
   return { user }
 }
 
@@ -27,7 +27,7 @@ function getComputedValue(label: string) {
   return within(section).getByText(/[\d,]+\.\d{2}/)
 }
 
-describe('App – initial render', () => {
+describe('Page – initial render', () => {
   it('renders heading', () => {
     setup()
     expect(screen.getByRole('heading', { name: 'Tip Calculator' })).toBeInTheDocument()
@@ -59,7 +59,7 @@ describe('App – initial render', () => {
   })
 })
 
-describe('App – Bill input', () => {
+describe('Page – Bill input', () => {
   it('accepts valid bill value', async () => {
     const { user } = setup()
     const bill = getBillInput()
@@ -102,7 +102,7 @@ describe('App – Bill input', () => {
   })
 })
 
-describe('App – Tip input', () => {
+describe('Page – Tip input', () => {
   it('accepts valid tip percentage', async () => {
     const { user } = setup()
     const tip = getTipInput()
@@ -128,7 +128,7 @@ describe('App – Tip input', () => {
   })
 })
 
-describe('App – recalculation', () => {
+describe('Page – recalculation', () => {
   async function setValues(user: ReturnType<typeof userEvent.setup>, bill: string, tip: string) {
     const billInput = getBillInput()
     await user.clear(billInput)
@@ -169,7 +169,7 @@ describe('App – recalculation', () => {
   })
 })
 
-describe('App – split section toggle', () => {
+describe('Page – split section toggle', () => {
   it('clicking toggle shows Number of people input', async () => {
     const { user } = setup()
     await user.click(screen.getByText('Are you splitting the bill?'))
@@ -191,7 +191,7 @@ describe('App – split section toggle', () => {
   })
 })
 
-describe('App – Number of people', () => {
+describe('Page – Number of people', () => {
   beforeEach(async () => {
     // Each test renders fresh via setup(), but we need to open the split section
   })
@@ -239,10 +239,10 @@ describe('App – Number of people', () => {
   })
 })
 
-describe('App – per-person calculations', () => {
+describe('Page – per-person calculations', () => {
   async function setupWithValues(bill: string, tip: string, people: string) {
     const user = userEvent.setup()
-    render(<App />)
+    render(<Page />)
 
     const billInput = getBillInput()
     await user.clear(billInput)
@@ -283,7 +283,7 @@ describe('App – per-person calculations', () => {
   })
 })
 
-describe('App – Reset button', () => {
+describe('Page – Reset button', () => {
   it('resets all values and closes split section', async () => {
     const { user } = setup()
 
@@ -309,7 +309,7 @@ describe('App – Reset button', () => {
   })
 })
 
-describe('App – Number of people persistence', () => {
+describe('Page – Number of people persistence', () => {
   async function setPeopleTo5(user: ReturnType<typeof userEvent.setup>) {
     await user.click(screen.getByText('Are you splitting the bill?'))
     await user.clear(getInputByLabel('Number of people'))
@@ -334,7 +334,7 @@ describe('App – Number of people persistence', () => {
   })
 })
 
-describe('App – accessibility', () => {
+describe('Page – accessibility', () => {
   it('bill input has accessible label', () => {
     setup()
     expect(screen.getByLabelText('Bill')).toBeInTheDocument()
@@ -356,7 +356,7 @@ describe('App – accessibility', () => {
   })
 })
 
-describe('App – invalid value handling', () => {
+describe('Page – invalid value handling', () => {
   it('cleared bill normalizes to 0.00 and computed shows 0.00', async () => {
     const { user } = setup()
     const bill = getBillInput()

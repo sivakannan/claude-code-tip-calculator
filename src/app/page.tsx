@@ -1,16 +1,18 @@
+'use client'
+
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import styles from './app.module.css'
-import { DEFAULTS } from './types/tip-state'
-import { formatCurrency } from './utils/format'
-import type { TipFormValues } from './utils/validation'
-import { useTipCalculator } from './hooks/useTipCalculator'
-import { useTipField } from './hooks/useTipField'
-import { FieldInput } from './components/field-input/field-input'
-import { ComputedField } from './components/computed-field/computed-field'
-import { SplitSection } from './components/split-section/split-section'
+import styles from './page.module.css'
+import { DEFAULTS } from '@/types/tip-state'
+import { formatCurrency } from '@/utils/format'
+import type { TipFormValues } from '@/utils/validation'
+import { useTipCalculator } from '@/hooks/useTipCalculator'
+import { useTipField } from '@/hooks/useTipField'
+import { FieldInput } from '@/components/field-input/field-input'
+import { ComputedField } from '@/components/computed-field/computed-field'
+import { SplitSection } from '@/components/split-section/split-section'
 
-function App() {
+export default function Page() {
   const { control, reset } = useForm<TipFormValues>({ defaultValues: DEFAULTS })
   const bill = useTipField(control, 'bill')
   const tip = useTipField(control, 'tip')
@@ -70,5 +72,3 @@ function App() {
     </div>
   )
 }
-
-export default App

@@ -1,19 +1,18 @@
 ---
 paths:
   - "src/**/*.{ts,tsx,css}"
-  - "index.html"
-  - "vite.config.ts"
+  - "vitest.config.mts"
   - "package.json"
 ---
 
 # Performance
 
-This is a small client-only Vite app. Keep it fast by keeping it simple; do not add optimizations without a measured problem.
+This is a small single-page Next.js app. Keep it fast by keeping it simple; do not add optimizations without a measured problem.
 
 ## Rendering
 
 - Calculate derived values during render, as `useTipCalculator` does. Do not copy them into `useState` or sync them with `useEffect`.
-- Keep state in the lowest component that needs it. Form values and `splitOpen` stay in `App.tsx`.
+- Keep state in the lowest component that needs it. Form values and `splitOpen` stay in `src/app/page.tsx`.
 - Do not define components inside other components; they remount on every render and inputs lose focus.
 - Do not add `memo`, `useMemo` or `useCallback` by default. Add one only when the React Profiler shows a slow render, and say what was measured.
 
@@ -33,4 +32,4 @@ This is a small client-only Vite app. Keep it fast by keeping it simple; do not 
 
 ## Checking
 
-For a change meant to improve performance, or one that adds a dependency, run `npm run build` before and after, and compare the gzip sizes it prints. Report both numbers.
+For a change meant to improve performance, or one that adds a dependency, run `npm run build` before and after, and compare the gzip size of the JavaScript the page loads (`next build` does not print it). Report both numbers.

@@ -1,5 +1,6 @@
 {
   "permissions": {
+    "defaultMode": "acceptEdits",
     "allow": [
       "Bash(npm run lint*)",
       "Bash(npm run test*)",
@@ -8,21 +9,35 @@
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
+      "Read(./node_modules/**)",
       "Read(./dist/**)",
       "Read(./secrets/**)"
     ],
-    "ask": ["Bash(git push*)"],
-    "defaultMode": "acceptEdits"
+    "ask": ["Bash(git commit*)","Bash(git push*)"]
   },
+  "hooks": {
     "SessionStart": [
       {
         "matcher": "startup|resume",
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh"
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-commands.sh",
+            "statusMessage": "Checking command"
           }
         ]
       }
     ]
+  }
 }
