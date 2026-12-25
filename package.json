@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint .",
+    "typecheck": "tsc -b",
+    "lint:file": "eslint --max-warnings 0",
+    "lint": "eslint --max-warnings 0",
+    "format:check": "prettier --check .",
+    "format:file": "prettier --write",
+    "format": "prettier --write .",
     "test": "vitest",
     "test:run": "vitest run",
     "start": "next start"
@@ -27,10 +32,14 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "@vitest/coverage-v8": "^4.1.4",
-    "eslint": "^9.39.4",
+    "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-boundaries": "^7.4.5",
     "jsdom": "^29.0.2",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.2",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.4"
   }
 }

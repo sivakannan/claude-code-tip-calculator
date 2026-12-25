@@ -1,5 +1,5 @@
 import { useController, type Control } from 'react-hook-form'
-import { normalizedTipFormSchema, tipFormSchema, type TipFormValues } from '../utils/validation'
+import { normalizedTipFormSchema, tipFormSchema, type TipFormValues } from '@/utils/validation'
 
 /** Binds a tip form field to FieldInput: blocks invalid input and normalizes the value on blur. */
 export function useTipField(control: Control<TipFormValues>, name: keyof TipFormValues) {
