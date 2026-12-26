@@ -12,8 +12,11 @@
     "format:check": "prettier --check .",
     "format:file": "prettier --write",
     "format": "prettier --write .",
-    "test": "vitest",
+    "test": "vitest run --passWithNoTests",
     "test:run": "vitest run",
+    "knip": "knip --no-progress --reporter compact",
+    "dupes": "jscpd src --ignore \"**/*.spec.*\" --threshold 0 --reporters console",
+    "check": ".claude/hooks/check-all.sh --force",
     "start": "next start"
   },
   "dependencies": {
@@ -36,10 +39,12 @@
     "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-boundaries": "^7.4.5",
+    "jscpd": "^5.4.4",
     "jsdom": "^29.0.2",
+    "knip": "^6.58.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.77.0",
-    "vitest": "^4.1.4"
+    "vitest": "^4.1.12"
   }
 }
