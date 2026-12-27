@@ -4,6 +4,24 @@ For every feature, and every refactor or dependency change that touches the UI, 
 
 <!-- Every change of app behaviour, however small (a limit, a default, a message), goes through `/openspec-propose` before any edit in `src/`, so `openspec/` never falls behind the code. -->
 
+## Human sign-off
+
+Every step ends with a stop. Show the result, say what comes next, and wait for a person to approve it. Approval covers only that step. Silence, passing tests or an agent's review are not approval. If changes are requested, revise and ask again.
+
+| Step                   | What the person approves                                         |
+| ---------------------- | ---------------------------------------------------------------- |
+| 1. Spec                | The problem, scope, options and chosen design                    |
+| 2. Plan                | Tasks, scenarios, risks and new dependencies, after a discussion |
+| 3. Unit tests and code | The failing tests first, then the finished code                  |
+| 4. Browser check       | What was seen in the running app                                 |
+| 5. End-to-end tests    | The scenarios covered and the results                            |
+| 6. Review              | The findings, and which ones to fix                              |
+| Commit                 | The final diff                                                   |
+
+Record each approval in the feature's plan file: step, name, date and any comments.
+
+Small fixes, such as a typo or a one-line change, need only approval of the final diff. Features, refactors and dependency changes need every sign-off.
+
 ## 1. Spec
 
 Start from the feature's spec, if the project keeps one (CLAUDE.md says where). Note what existing code is reused and what the feature replaces.
