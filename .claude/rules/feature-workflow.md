@@ -53,11 +53,11 @@ While working, run only the feature's own spec files (`npx playwright test tests
 
 <!-- While working, run only the feature's own spec files (`npx playwright test tests/x/y.spec.ts`). Run the whole suite with `npm run test:e2e` once, before the commit. -->
 
-<!-- ## 6. Review
+## 6. Review
 
 Run `/superpowers:requesting-code-review ` on the diff and apply what it finds.
 
-## 7. Improve the harness
+<!-- ## 7. Improve the harness
 
 Invoke the `improve-harness` skill. -->
 
