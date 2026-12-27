@@ -14,7 +14,8 @@ Single-page tip calculator (Next.js 16 App Router, React 19, TypeScript, React H
 npm run dev        # dev server at http://localhost:3000
 npm run build      # next build (also type-checks)
 npm run lint       # eslint
-npm run test:run   # all tests once (`npm test` starts watch mode)
+npm run test:run   # all tests once
+npm run check      # every check: types, lint, format, tests, knip, dupes
 
 npx tsc --noEmit                                          # type-check only
 npx vitest run src/utils/validation.spec.ts               # one test file
@@ -22,6 +23,8 @@ npx vitest run src/app/page.spec.tsx -t "normalizes on blur"   # one test by nam
 ```
 
 Vitest does not type-check, and `next build` type-checks spec files too, so passing tests do not guarantee a passing build.
+
+`.claude/hooks/check-all.sh` runs these checks when Claude finishes a turn: types, lint and format failures block, while tests, knip and dupes only warn. `.githooks/pre-push` runs `npm run check` and blocks the push on any failure. Turn it on once per clone with `git config core.hooksPath .githooks`.
 
 ## Architecture
 
@@ -51,3 +54,8 @@ The schemas are applied by `useTipField`, not by a React Hook Form resolver.
 - `structure.md`: where new and moved files go.
 - `tests.md`: unit and end-to-end test conventions (loads when working on test files).
 - `performance.md`: rendering, per-keystroke work and bundle size (loads when working on `src/`, `vitest.config.mts` or `package.json`).
+- `feature-workflow.md`: the steps for building a user-facing feature.
+
+## Documentation
+
+- **`docs/`** holds the spec of each feature (`01`-`14`) and `00-architecture.md` with the shared plan (implemenation order and older plans written before the switch to TMDB lists). Read the matching doc before building a feature; it is the spec step 1 of `feature-workflow.md` starts from.
