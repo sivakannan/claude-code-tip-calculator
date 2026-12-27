@@ -1,37 +1,29 @@
-import { z } from 'zod'
-
 const LIMITS = {
   bill: { min: 0, max: 100000 },
   tip: { min: 0, max: 100 },
   people: { min: 2, max: 50 },
 } as const
 
-// Values may be incomplete while typing ('' or '1.'), so only the format and the maximum are checked.
-const draft = (format: RegExp, max: number) =>
-  z
-    .string()
-    .regex(format)
-    .refine((v) => (parseFloat(v) || 0) <= max)
+const FORMATS = {
+  bill: /^\d*\.?\d{0,2}$/,
+  tip: /^\d*$/,
+  people: /^\d*$/,
+} as const
 
-// Turns a draft into its final value: anything non-numeric becomes the minimum, the rest is clamped.
-const clamped = ({ min, max }: { min: number; max: number }) =>
-  z.coerce
-    .number()
-    .catch(min)
-    .transform((n) => Math.min(Math.max(n, min), max))
+export interface TipFormValues {
+  bill: string
+  tip: string
+  people: string
+}
 
-/** What each field accepts while the user is typing. */
-export const tipFormSchema = z.object({
-  bill: draft(/^\d*\.?\d{0,2}$/, LIMITS.bill.max),
-  tip: draft(/^\d*$/, LIMITS.tip.max),
-  people: draft(/^\d*$/, LIMITS.people.max),
-})
+/** Whether a field accepts a value while the user is typing. Values may be incomplete ('' or '1.'), so only the format and the maximum are checked. */
+export function isValidDraft(name: keyof TipFormValues, value: string): boolean {
+  return FORMATS[name].test(value) && (parseFloat(value) || 0) <= LIMITS[name].max
+}
 
-/** What each field is normalized to on blur. */
-export const normalizedTipFormSchema = z.object({
-  bill: clamped(LIMITS.bill).transform((n) => n.toFixed(2)),
-  tip: clamped(LIMITS.tip).transform(String),
-  people: clamped(LIMITS.people).transform(String),
-})
-
-export type TipFormValues = z.infer<typeof tipFormSchema>
+/** The value a field gets on blur: anything non-numeric becomes the minimum, the rest is clamped. */
+export function normalizeValue(name: keyof TipFormValues, value: string): string {
+  const { min, max } = LIMITS[name]
+  const clamped = Math.min(Math.max(Number(value) || 0, min), max)
+  return name === 'bill' ? clamped.toFixed(2) : String(clamped)
+}

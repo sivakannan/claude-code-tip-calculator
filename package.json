@@ -23,9 +23,7 @@
   "dependencies": {
     "next": "^16.5.3",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "react-hook-form": "^7.94.0",
-    "zod": "^4.6.7"
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@playwright/cli": "^0.1.27",

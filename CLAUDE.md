@@ -6,7 +6,7 @@ Behavioral guidelines live in `.claude/CLAUDE.md` and also apply; this file cove
 
 ## Project
 
-Single-page tip calculator (Next.js 16 App Router, React 19, TypeScript, React Hook Form, Zod). It is the source code for a Udemy course, "Claude Code: AI Crash Course for Developers".
+Single-page tip calculator (Next.js 16 App Router, React 19, TypeScript). It is the source code for a Udemy course, "Claude Code: AI Crash Course for Developers".
 
 ## Commands
 
@@ -28,18 +28,16 @@ Vitest does not type-check, and `next build` type-checks spec files too, so pass
 
 ## Architecture
 
-`src/app/page.tsx` is a client component that owns all state: a React Hook Form instance for `bill`, `tip` and `people`, plus `useState` for whether the split section is open. Components under `src/components/` are presentational.
+`src/app/page.tsx` is a client component that owns all state: `useState` for the form values (`bill`, `tip` and `people`) and for whether the split section is open. Components under `src/components/` are presentational.
 
-**Form values are strings throughout**, including numeric fields, so partial input such as `''` or `'1.'` can exist while typing. `useTipCalculator` parses them to numbers for the calculations, and `formatCurrency` turns the results into display strings. The schemas in `validation.ts` also parse them, to check limits and clamp, but return strings.
+**Form values are strings throughout**, including numeric fields, so partial input such as `''` or `'1.'` can exist while typing. `useTipCalculator` parses them to numbers for the calculations, and `formatCurrency` turns the results into display strings. The functions in `validation.ts` also parse them, to check limits and clamp, but return strings.
 
 **Validation has two stages**, both in `src/utils/validation.ts` and sharing `LIMITS`:
 
-- `tipFormSchema` runs on each change. It checks only format and maximum, and `useTipField` silently drops a change that fails, so there are no error messages.
-- `normalizedTipFormSchema` runs on blur. It clamps to min/max and formats the value. Minimums are enforced only here (e.g. people `1` is allowed while typing, then becomes `2`).
+- `isValidDraft` runs on each change. It checks only format and maximum, and `page.tsx` silently drops a change that fails, so there are no error messages.
+- `normalizeValue` runs on blur. It clamps to min/max and formats the value. Minimums are enforced only here (e.g. people `1` is allowed while typing, then becomes `2`).
 
-The schemas are applied by `useTipField`, not by a React Hook Form resolver.
-
-**Adding or changing a form field** touches `DEFAULTS` (`src/types/tip-state.ts`), `LIMITS` and both schemas (`validation.ts`), and `page.tsx`. The `min`/`max` props in `page.tsx` are hardcoded separately from `LIMITS`; keep them in sync.
+**Adding or changing a form field** touches `DEFAULTS` (`src/types/tip-state.ts`), `LIMITS`, `FORMATS` and `TipFormValues` (`validation.ts`), and `page.tsx`. The `min`/`max` props in `page.tsx` are hardcoded separately from `LIMITS`; keep them in sync.
 
 `FieldInput` and `ComputedField` both wrap `Field`, which provides the label and row layout. `FieldInput` derives the input's `id` from its label, so labels must be unique on the page.
 
