@@ -52,7 +52,7 @@ Vitest does not type-check, and `next build` type-checks spec files too, so pass
 - `structure.md`: where new and moved files go.
 - `tests.md`: unit and end-to-end test conventions (loads when working on test files).
 - `performance.md`: rendering, per-keystroke work and bundle size (loads when working on `src/`, `vitest.config.mts` or `package.json`).
-- `feature-workflow.md`: the steps for building a user-facing feature.
+- `feature-workflow.md`: the steps for building a feature, or a refactor or dependency change that touches the UI.
 
 ## Documentation
 

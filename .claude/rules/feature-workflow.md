@@ -1,6 +1,6 @@
 # Building a feature
 
-For every user-facing feature, go through the steps below in order. Work on `main`; no branches, worktrees or PRs, even when a skill suggests them.
+For every feature, and every refactor or dependency change that touches the UI, go through the steps below in order. If you think a step doesn't apply, say so and ask before skipping it. Work on `main`; no branches, worktrees or PRs, even when a skill suggests them.
 
 <!-- Every change of app behaviour, however small (a limit, a default, a message), goes through `/openspec-propose` before any edit in `src/`, so `openspec/` never falls behind the code. -->
 
