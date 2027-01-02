@@ -57,3 +57,7 @@ Vitest does not type-check, and `next build` type-checks spec files too, so pass
 ## Documentation
 
 - **`docs/`** holds the spec of each feature (`01`-`14`) and `00-architecture.md` with the shared plan (implemenation order and older plans written before the switch to TMDB lists). Read the matching doc before building a feature; it is the spec step 1 of `feature-workflow.md` starts from.
+
+## Commits
+
+Before every commit, use the `committing-with-commitlint` skill.
