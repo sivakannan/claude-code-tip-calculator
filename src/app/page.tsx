@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
 import styles from './page.module.css'
 import { DEFAULTS } from '@/types/tip-state'
 import { formatCurrency } from '@/utils/format'
@@ -11,26 +12,24 @@ import { ComputedField } from '@/components/computed-field/computed-field'
 import { SplitSection } from '@/components/split-section/split-section'
 
 export default function Page() {
-  const [values, setValues] = useState<TipFormValues>(DEFAULTS)
+  const { control, getValues, reset, setValue } = useForm<TipFormValues>({
+    defaultValues: DEFAULTS,
+  })
+  const [bill, tip, people] = useWatch({ control, name: ['bill', 'tip', 'people'] })
   const [splitOpen, setSplitOpen] = useState(false)
 
-  const { tipAmount, total, tipPerPerson, totalPerPerson } = useTipCalculator(
-    values.bill,
-    values.tip,
-    values.people,
-  )
+  const { tipAmount, total, tipPerPerson, totalPerPerson } = useTipCalculator(bill, tip, people)
 
-  const fieldProps = (name: keyof TipFormValues) => ({
-    value: values[name],
+  const fieldProps = (name: keyof TipFormValues, value: string) => ({
+    value,
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-      const { value } = e.target
-      if (isValidDraft(name, value)) setValues((v) => ({ ...v, [name]: value }))
+      if (isValidDraft(name, e.target.value)) setValue(name, e.target.value)
     },
-    onBlur: () => setValues((v) => ({ ...v, [name]: normalizeValue(name, v[name]) })),
+    onBlur: () => setValue(name, normalizeValue(name, getValues(name))),
   })
 
   const handleReset = () => {
-    setValues(DEFAULTS)
+    reset()
     setSplitOpen(false)
   }
 
@@ -39,8 +38,8 @@ export default function Page() {
       <h1 className={styles['page-title']}>Tip Calculator</h1>
       <div className={styles.card}>
         <div className={styles['split-row']}>
-          <FieldInput label="Bill" {...fieldProps('bill')} type="text" inputMode="decimal" />
-          <FieldInput label="Tip" {...fieldProps('tip')} type="number" min="0" max="100" />
+          <FieldInput label="Bill" {...fieldProps('bill', bill)} type="text" inputMode="decimal" />
+          <FieldInput label="Tip" {...fieldProps('tip', tip)} type="number" min="0" max="100" />
         </div>
 
         <div className={styles['split-row']}>
@@ -57,7 +56,7 @@ export default function Page() {
         >
           <FieldInput
             label="Number of people"
-            {...fieldProps('people')}
+            {...fieldProps('people', people)}
             type="number"
             min="2"
             max="50"

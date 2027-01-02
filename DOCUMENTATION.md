@@ -15,13 +15,14 @@ A React-based tip calculator that computes tip amounts, totals, and per-person s
 
 ## Tech Stack
 
-| Layer             | Technology                             |
-| ----------------- | -------------------------------------- |
-| UI                | React 19                               |
-| Language          | TypeScript 6                           |
-| Framework / Build | Next.js 16 (App Router, Turbopack)     |
-| Testing           | Vitest 4, React Testing Library, jsdom |
-| Linting           | ESLint 9                               |
+| Layer              | Technology                             |
+| ------------------ | -------------------------------------- |
+| UI                 | React 19                               |
+| Language           | TypeScript 6                           |
+| Framework / Build  | Next.js 16 (App Router, Turbopack)     |
+| Forms / Validation | React Hook Form 7, Zod 4               |
+| Testing            | Vitest 4, React Testing Library, jsdom |
+| Linting            | ESLint 9                               |
 
 ## File Structure
 

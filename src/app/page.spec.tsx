@@ -383,3 +383,53 @@ describe('Page – invalid value handling', () => {
     expect(getComputedValue('Tip amount').textContent).toBe('0.00')
   })
 })
+
+describe('Page – form state', () => {
+  it('updates results before blur', async () => {
+    const { user } = setup()
+    await user.clear(getTipInput())
+    await user.type(getTipInput(), '10')
+    await user.tab()
+    await user.clear(getBillInput())
+    await user.type(getBillInput(), '100')
+    expect(getComputedValue('Tip amount').textContent).toBe('10.00')
+    expect(getComputedValue('Total').textContent).toBe('110.00')
+  })
+
+  it('accepts input after reset', async () => {
+    const { user } = setup()
+    await user.clear(getBillInput())
+    await user.type(getBillInput(), '100')
+    await user.click(screen.getByRole('button', { name: /reset/i }))
+    await user.clear(getBillInput())
+    await user.type(getBillInput(), '40')
+    expect(getBillInput()).toHaveValue('40')
+    expect(getComputedValue('Total').textContent).toBe('40.00')
+  })
+
+  it('ignores an invalid paste', async () => {
+    const { user } = setup()
+    await user.click(getBillInput())
+    await user.paste('12abc')
+    expect(getBillInput()).toHaveValue('0.00')
+  })
+
+  it('completes a partial decimal on blur', async () => {
+    const { user } = setup()
+    await user.clear(getBillInput())
+    await user.type(getBillInput(), '1.')
+    await user.tab()
+    expect(getBillInput()).toHaveValue('1.00')
+  })
+
+  it('corrects people when split closes', async () => {
+    const { user } = setup()
+    const toggle = screen.getByRole('button', { name: /are you splitting the bill/i })
+    await user.click(toggle)
+    await user.clear(getInputByLabel('Number of people'))
+    await user.type(getInputByLabel('Number of people'), '1')
+    await user.click(toggle)
+    await user.click(toggle)
+    expect(getInputByLabel('Number of people')).toHaveValue(2)
+  })
+})
